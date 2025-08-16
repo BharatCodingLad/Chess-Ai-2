@@ -14,8 +14,10 @@ class Piece:
         self.texture_rect = texture_rect
 
     def set_texture(self, size=80):
+        base_dir = os.path.dirname(__file__)
         self.texture = os.path.join(
-            f'assets/images/imgs-{size}px/{self.color}_{self.name}.png')
+            base_dir, '..', 'assets', 'images', 'imgs-80px', f'{self.color}_{self.name}.png'
+        )
 
     def add_move(self, move):
         self.moves.append(move)

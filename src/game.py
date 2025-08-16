@@ -58,11 +58,18 @@ class Game:
                     
                     # all pieces except dragger piece
                     if piece is not self.dragger.piece:
-                        piece.set_texture(size=80)
-                        img = pygame.image.load(piece.texture)
-                        img_center = col * SQSIZE + SQSIZE // 2, row * SQSIZE + SQSIZE // 2
-                        piece.texture_rect = img.get_rect(center=img_center)
-                        surface.blit(img, piece.texture_rect)
+                        try:
+                            piece.set_texture(size=80)
+                            img = pygame.image.load(piece.texture)
+                            img_center = col * SQSIZE + SQSIZE // 2, row * SQSIZE + SQSIZE // 2
+                            piece.texture_rect = img.get_rect(center=img_center)
+                            surface.blit(img, piece.texture_rect)
+                        except Exception as e:
+                            print(f"Error displaying piece at {row},{col}: {e}")
+                            # Fallback: draw a colored rectangle for the piece
+                            color = (255, 255, 255) if piece.color == 'white' else (0, 0, 0)
+                            rect = (col * SQSIZE + 10, row * SQSIZE + 10, SQSIZE - 20, SQSIZE - 20)
+                            pygame.draw.rect(surface, color, rect)
 
     def show_moves(self, surface):
         theme = self.config.theme
